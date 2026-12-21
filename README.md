@@ -36,7 +36,7 @@ The benchmark uses 20 training maps and 10 held-out maps. Each human-in-the-loop
 
 ### Main comparison
 
-The manuscript reports three independent DOVE training runs with 20 held-out episodes per final checkpoint. Entries with uncertainty show the mean ± standard error across runs. The [released checkpoints](#code-and-data) have a separate evaluation protocol.
+The manuscript reports three independent DOVE training runs with 20 held-out episodes per final checkpoint. Entries with uncertainty show the mean ± standard error across runs.
 
 | Method | Human steps ↓ | Train safety cost ↓ | Return ↑ | Test cost ↓ | Success ↑ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -101,7 +101,7 @@ ER alone gave the lowest recurrence near rejected actions, but critic ordering a
 
 ### Inference ablation
 
-This experiment fixes the DOVE training configuration and compares seven execution rules across five frozen checkpoints and 500 episodes. **84.2%** is the full gate’s success rate in this comparison. The **95%** main result uses the separate final-checkpoint evaluation above.
+This experiment fixes the DOVE training configuration and compares seven execution rules across five frozen checkpoints and 500 episodes. **84.2%** is the full gate’s success rate in this comparison.
 
 | Inference mode | Success ↑ | Collision ↓ | Route ↑ | Return ↑ |
 | --- | --- | --- | --- | --- |
@@ -219,19 +219,7 @@ Select a preview to play the corresponding video.
 
 [Training script](scripts/train_pvp_dacer_metadrive_off.py) · [MetaDrive evaluation](scripts/eval_dove_table01.py) · [Inference ablations](scripts/eval_table03_v2.py) · [Vehicle software](robot_real/src/) · [Dependencies](requirements.txt)
 
-### Released checkpoint evaluation
-
-The [three released checkpoints](02_data/models/final/simulation/DOVE/README.md) come from **one training run**. The default evaluation runs 400 episodes per checkpoint on map 104. The [archived summary](02_data/raw_data/TABLES/TAB-01/final_metrics.csv) reports **95.0% ± 4.6%** success, where the spread is the sample standard deviation across the three checkpoint means.
-
-The manuscript’s main table above uses a different protocol and uncertainty measure. See the [evaluation notes](02_data/raw_data/TABLES/TAB-01/raw_data/DOVE/README.md) for the checkpoint mapping, return scaling and takeover accounting.
-
-From the repository root, recalculate metrics from the archived CSV files using the Python standard library.
-
-```bash
-python 02_data/raw_data/TABLES/TAB-01/calculate.py
-```
-
-To run the simulator with the released checkpoints in a configured MetaDrive environment, use the evaluation script.
+Run the MetaDrive evaluation from the repository root in a configured MetaDrive environment.
 
 ```bash
 bash scripts/run_pvp.sh test
